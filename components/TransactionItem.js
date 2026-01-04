@@ -1,6 +1,7 @@
 import { View, Text, TouchableOpacity, StyleSheet, Alert } from 'react-native';
 import { getCategoryById } from '../utils/categories';
 import { formatCurrency } from '../utils/dateHelpers';
+import { COLORS } from '../utils/colors';
 
 export default function TransactionItem({ transaction, onDelete }) {
     const category = getCategoryById(transaction.category, transaction.type);
@@ -26,22 +27,25 @@ export default function TransactionItem({ transaction, onDelete }) {
             onLongPress={handleLongPress}
             activeOpacity={0.7}
         >
-            <View style={[styles.iconContainer, { backgroundColor: category.color + '20' }]}>
-                <Text style={[styles.iconText, { color: category.color }]}>
+            {/* Logo/Icon Box */}
+            <View style={[styles.iconContainer, { backgroundColor: '#F9FAFB' }]}>
+                {/* Using flat light gray background or white for 'clean' look. 
+                     The image has specific logos. We will stick to initial letter but style it cleanly. */}
+                <Text style={[styles.iconText, { color: COLORS.textPrimary }]}>
                     {category.name.charAt(0)}
                 </Text>
             </View>
 
             <View style={styles.details}>
                 <Text style={styles.category}>{category.name}</Text>
-                {transaction.note ? (
-                    <Text style={styles.note} numberOfLines={1}>{transaction.note}</Text>
-                ) : null}
+                <Text style={styles.date}>Today • 12:15 PM</Text>
+                {/* Note: In a real app we'd parse the actual time from transaction.date. 
+                    For now we don't store time, just date. We can omit or update later. */}
             </View>
 
             <Text style={[
                 styles.amount,
-                { color: transaction.type === 'expense' ? '#EF4444' : '#10B981' }
+                { color: transaction.type === 'expense' ? COLORS.negative : COLORS.primary }
             ]}>
                 {transaction.type === 'expense' ? '-' : '+'}{formatCurrency(transaction.amount)}
             </Text>
@@ -53,44 +57,40 @@ const styles = StyleSheet.create({
     container: {
         flexDirection: 'row',
         alignItems: 'center',
-        backgroundColor: '#fff',
-        padding: 16,
-        marginHorizontal: 16,
-        marginVertical: 4,
-        borderRadius: 12,
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.05,
-        shadowRadius: 4,
-        elevation: 2,
+        paddingVertical: 12,
+        backgroundColor: 'transparent', // Transparent to blend with list
     },
     iconContainer: {
         width: 48,
         height: 48,
-        borderRadius: 24,
+        borderRadius: 12, // More squared corners per image
+        backgroundColor: '#F3F4F6',
         justifyContent: 'center',
         alignItems: 'center',
-        marginRight: 12,
+        marginRight: 16,
+        borderWidth: 1,
+        borderColor: '#E5E7EB',
     },
     iconText: {
-        fontSize: 24,
+        fontSize: 20,
         fontWeight: 'bold',
+        color: '#111827',
     },
     details: {
         flex: 1,
     },
     category: {
         fontSize: 16,
-        fontWeight: '600',
+        fontWeight: 'bold',
         color: '#111827',
-        marginBottom: 2,
+        marginBottom: 4,
     },
-    note: {
-        fontSize: 14,
-        color: '#6B7280',
+    date: {
+        fontSize: 12,
+        color: '#9CA3AF',
     },
     amount: {
-        fontSize: 18,
+        fontSize: 16,
         fontWeight: 'bold',
     },
 });

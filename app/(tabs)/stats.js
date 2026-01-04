@@ -6,6 +6,7 @@ import { getCategoryById } from '../../utils/categories';
 import { formatCurrency } from '../../utils/dateHelpers';
 import { useFocusEffect } from '@react-navigation/native';
 import { useCallback } from 'react';
+import { COLORS } from '../../utils/colors';
 
 export default function StatsScreen() {
     const [categoryData, setCategoryData] = useState([]);
@@ -30,7 +31,7 @@ export default function StatsScreen() {
                     name: category.name,
                     amount: item.total,
                     color: category.color,
-                    legendFontColor: '#6B7280',
+                    legendFontColor: COLORS.textSecondary,
                     legendFontSize: 14,
                 };
             });
@@ -98,6 +99,8 @@ export default function StatsScreen() {
                     </View>
                 </>
             )}
+
+            <View style={{ height: 100 }} />
         </ScrollView>
     );
 }
@@ -105,10 +108,10 @@ export default function StatsScreen() {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#F9FAFB',
+        backgroundColor: COLORS.background,
     },
     header: {
-        backgroundColor: '#fff',
+        backgroundColor: COLORS.white,
         padding: 20,
         marginHorizontal: 16,
         marginTop: 16,
@@ -122,16 +125,16 @@ const styles = StyleSheet.create({
     },
     title: {
         fontSize: 16,
-        color: '#6B7280',
+        color: COLORS.textSecondary,
         marginBottom: 8,
     },
     total: {
         fontSize: 32,
         fontWeight: 'bold',
-        color: '#EF4444',
+        color: COLORS.negative,
     },
     chartContainer: {
-        backgroundColor: '#fff',
+        backgroundColor: COLORS.white,
         marginHorizontal: 16,
         marginTop: 16,
         borderRadius: 16,
@@ -144,7 +147,7 @@ const styles = StyleSheet.create({
         elevation: 3,
     },
     categoriesContainer: {
-        backgroundColor: '#fff',
+        backgroundColor: COLORS.white,
         marginHorizontal: 16,
         marginTop: 16,
         marginBottom: 16,
@@ -159,7 +162,7 @@ const styles = StyleSheet.create({
     categoriesTitle: {
         fontSize: 18,
         fontWeight: 'bold',
-        color: '#111827',
+        color: COLORS.textPrimary,
         marginBottom: 16,
     },
     categoryRow: {
@@ -183,7 +186,7 @@ const styles = StyleSheet.create({
     },
     categoryName: {
         fontSize: 16,
-        color: '#111827',
+        color: COLORS.textPrimary,
         fontWeight: '500',
     },
     categoryRight: {
@@ -192,12 +195,12 @@ const styles = StyleSheet.create({
     categoryAmount: {
         fontSize: 16,
         fontWeight: 'bold',
-        color: '#111827',
+        color: COLORS.textPrimary,
         marginBottom: 2,
     },
     categoryPercentage: {
         fontSize: 14,
-        color: '#6B7280',
+        color: COLORS.textSecondary,
     },
     emptyState: {
         alignItems: 'center',
@@ -208,12 +211,12 @@ const styles = StyleSheet.create({
     emptyTitle: {
         fontSize: 20,
         fontWeight: 'bold',
-        color: '#111827',
+        color: COLORS.textPrimary,
         marginBottom: 8,
     },
     emptyText: {
         fontSize: 16,
-        color: '#6B7280',
+        color: COLORS.textSecondary,
         textAlign: 'center',
     },
 });

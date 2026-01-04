@@ -37,5 +37,16 @@ yarn-error.*
 *.tsbuildinfo
 
 # generated native folders
-/ios
 /android
+/ios
+
+# Local config
+local.properties
+
+# Secrets
+credentials.json
+tracker_for_android.json
+
+# Build artifacts
+*.aab
+*.apk

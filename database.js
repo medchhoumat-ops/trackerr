@@ -279,3 +279,21 @@ export const getSpendingByCategory = async () => {
         return [];
     }
 };
+
+export const clearUserSession = async () => {
+    try {
+        await initDatabase();
+        if (isWeb) {
+            localStorage.removeItem('spending_tracker_settings');
+            // Re-initialize empty settings
+            localStorage.setItem('spending_tracker_settings', JSON.stringify({}));
+            return true;
+        } else {
+            await db.runAsync('DELETE FROM settings WHERE key IN (?, ?)', ['user_name', 'user_pin']);
+            return true;
+        }
+    } catch (error) {
+        console.error('Error clearing session:', error);
+        return false;
+    }
+};

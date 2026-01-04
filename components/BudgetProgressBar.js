@@ -1,16 +1,17 @@
 import { View, Text, StyleSheet } from 'react-native';
 import { formatCurrency } from '../utils/dateHelpers';
+import { COLORS } from '../utils/colors';
 
 export default function BudgetProgressBar({ spent, budget }) {
     const percentage = budget > 0 ? Math.min((spent / budget) * 100, 100) : 0;
     const remaining = Math.max(budget - spent, 0);
 
     // Determine color based on percentage
-    let progressColor = '#10B981'; // Green
+    let progressColor = COLORS.primary; // Green
     if (percentage > 90) {
-        progressColor = '#EF4444'; // Red
+        progressColor = COLORS.negative; // Red
     } else if (percentage > 70) {
-        progressColor = '#F59E0B'; // Orange
+        progressColor = COLORS.warning; // Orange
     }
 
     return (
@@ -27,7 +28,7 @@ export default function BudgetProgressBar({ spent, budget }) {
             <View style={styles.footer}>
                 <View>
                     <Text style={styles.label}>Spent</Text>
-                    <Text style={[styles.amount, { color: '#EF4444' }]}>{formatCurrency(spent)}</Text>
+                    <Text style={[styles.amount, { color: COLORS.negative }]}>{formatCurrency(spent)}</Text>
                 </View>
                 <View style={styles.rightAlign}>
                     <Text style={styles.label}>Budget</Text>
@@ -44,7 +45,7 @@ export default function BudgetProgressBar({ spent, budget }) {
 
 const styles = StyleSheet.create({
     container: {
-        backgroundColor: '#fff',
+        backgroundColor: COLORS.white,
         padding: 20,
         marginHorizontal: 16,
         marginTop: 16,
@@ -65,16 +66,16 @@ const styles = StyleSheet.create({
     title: {
         fontSize: 18,
         fontWeight: '600',
-        color: '#111827',
+        color: COLORS.textPrimary,
     },
     percentage: {
         fontSize: 20,
         fontWeight: 'bold',
-        color: '#6B7280',
+        color: COLORS.textSecondary,
     },
     progressBarContainer: {
         height: 12,
-        backgroundColor: '#F3F4F6',
+        backgroundColor: COLORS.background, // Used slightly simpler gray or background color
         borderRadius: 6,
         overflow: 'hidden',
         marginBottom: 16,
@@ -93,17 +94,17 @@ const styles = StyleSheet.create({
     },
     label: {
         fontSize: 14,
-        color: '#6B7280',
+        color: COLORS.textSecondary,
         marginBottom: 4,
     },
     amount: {
         fontSize: 18,
         fontWeight: 'bold',
-        color: '#111827',
+        color: COLORS.textPrimary,
     },
     remaining: {
         fontSize: 14,
-        color: '#10B981',
+        color: COLORS.primary,
         fontWeight: '600',
         textAlign: 'center',
         marginTop: 4,
